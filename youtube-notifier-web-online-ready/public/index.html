@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nhận thông báo Telegram ngay khi kênh YouTube ra video mới</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loader-card">
+      <div class="yt-mark">
+        <span></span>
+      </div>
+      <div class="loader"></div>
+      <p>Đang kiểm tra...</p>
+    </div>
+  </div>
+
+  <main class="page">
+    <nav class="nav">
+      <a class="brand" href="/">
+        <span class="brand-icon">▶</span>
+        <span>YouTube Notify</span>
+      </a>
+      <div class="nav-status">
+        <span class="dot"></span>
+        Theo dõi tự động
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">
+        <span class="pulse"></span>
+        YouTube → Telegram
+      </div>
+
+      <h1>Nhận thông báo Telegram ngay khi kênh YouTube ra video mới</h1>
+      <p class="subtitle">
+        Chỉ cần nhập kênh YouTube và Telegram Bot. Hệ thống sẽ tự kiểm tra video mới và gửi thông báo về Telegram cho bạn.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#setup" class="btn primary">Cấu hình ngay</a>
+        <button id="scrollStatus" class="btn ghost" type="button">Xem trạng thái</button>
+      </div>
+
+      <div class="mini-stats">
+        <div>
+          <b>Không cần</b>
+          <span>đăng nhập YouTube</span>
+        </div>
+        <div>
+          <b>Tự động</b>
+          <span>kiểm tra video mới</span>
+        </div>
+        <div>
+          <b>Telegram</b>
+          <span>nhận thông báo nhanh</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup" class="panel">
+      <div class="panel-left">
+        <h2>Thiết lập thông báo</h2>
+        <p>
+          Nhập thông tin bên dưới. Token Telegram chỉ lưu trên server của bạn, không gửi về bên thứ ba.
+        </p>
+
+        <div class="secure-box">
+          <span>🔒</span>
+          <div>
+            <b>An toàn hơn</b>
+            <small>Web không yêu cầu mật khẩu YouTube, cookie, mã 2FA hay đăng nhập tài khoản.</small>
+          </div>
+        </div>
+      </div>
+
+      <form class="form-card" onsubmit="return false;">
+        <label>
+          Mã quản trị
+          <input id="adminKey" type="password" placeholder="Nhập ADMIN_KEY trong file .env" autocomplete="off" />
+        </label>
+
+        <div class="two-col">
+          <label>
+            Telegram Bot Token
+            <input id="botToken" type="password" placeholder="123456789:ABC..." autocomplete="off" />
+          </label>
+
+          <label>
+            Telegram Chat ID
+            <input id="chatId" placeholder="Ví dụ: 123456789 hoặc -100..." />
+          </label>
+        </div>
+
+        <div class="channel-area">
+          <div class="section-title">
+            <div>
+              <h3>Kênh YouTube</h3>
+              <p>Dán link kênh, @handle hoặc Channel ID bắt đầu bằng UC...</p>
+            </div>
+            <button id="addChannel" class="small-btn" type="button">+ Thêm</button>
+          </div>
+
+          <div id="channels" class="channels"></div>
+        </div>
+
+        <div class="button-row">
+          <button id="saveConfig" class="btn primary" type="button">Lưu cấu hình</button>
+          <button id="testTelegram" class="btn light" type="button">Gửi test</button>
+          <button id="checkNow" class="btn light" type="button">Kiểm tra ngay</button>
+          <button id="forceSend" class="btn danger" type="button">Gửi thử video mới nhất</button>
+        </div>
+
+        <p class="hint">
+          Lần đầu thêm kênh, hệ thống chỉ lưu video mới nhất để tránh spam. Khi kênh đăng video sau đó, Telegram sẽ nhận thông báo.
+        </p>
+      </form>
+    </section>
+
+    <section id="statusBox" class="status-layout">
+      <div class="status-card">
+        <div class="section-title">
+          <div>
+            <h2>Trạng thái hệ thống</h2>
+            <p>Kiểm tra cấu hình, số kênh đang theo dõi và lần quét gần nhất.</p>
+          </div>
+          <button id="reloadStatus" class="small-btn" type="button">Tải lại</button>
+        </div>
+
+        <div id="status" class="status-text">Nhập ADMIN_KEY để xem trạng thái.</div>
+      </div>
+
+      <div class="status-card">
+        <h2>Nhật ký</h2>
+        <div id="logs" class="logs">
+          <div class="log">Chưa có log.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Công cụ theo dõi video public của YouTube và gửi thông báo qua Telegram Bot API.
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
